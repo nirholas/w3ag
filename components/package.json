@@ -57,5 +57,11 @@
   "bugs": {
     "url": "https://github.com/nirholas/w3ag/issues"
   },
-  "homepage": "https://github.com/nirholas/w3ag#readme"
+  "homepage": "https://github.com/nirholas/w3ag#readme",
+  "overrides": {
+    "ws@>=8.0.0 <8.23.0": "^8.23.1",
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
 }
