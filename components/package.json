@@ -50,14 +50,15 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/w3ag.git"
+    "url": "https://github.com/nirholas/w3ag.git",
+    "directory": "components"
   },
   "license": "SEE LICENSE IN LICENSE",
   "author": "W3AG Contributors",
   "bugs": {
     "url": "https://github.com/nirholas/w3ag/issues"
   },
-  "homepage": "https://github.com/nirholas/w3ag#readme",
+  "homepage": "https://nirholas.github.io/w3ag/",
   "overrides": {
     "ws@>=8.0.0 <8.23.0": "^8.23.1",
     "eslint-plugin-jsx-a11y": {

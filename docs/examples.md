@@ -1,23 +1,23 @@
 # w3ag examples
 
-Web3 introduces unique accessibility barriers that traditional WCAG guidelines don't address:
+Requests to the hosted W3AG MCP server and the shape of the specification.
 
-## Example 1
+## Specification structure
 
 ```text
 Principles (4)
-  └── Guidelines (16)
-        └── Success Criteria (50+)
+  └── Guidelines (14)
+        └── Success Criteria (57)
               └── Techniques & Patterns
 ```
 
-## Example 2
+## MCP endpoint
 
 ```text
 https://modelcontextprotocol.name/mcp/w3ag
 ```
 
-## Example 3
+## Get the overview
 
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/w3ag \
@@ -25,7 +25,7 @@ curl -X POST https://modelcontextprotocol.name/mcp/w3ag \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_w3ag_overview","arguments":{}}}'
 ```
 
-## Example 4
+## Get one guideline by topic
 
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/w3ag \
@@ -33,7 +33,7 @@ curl -X POST https://modelcontextprotocol.name/mcp/w3ag \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_guideline","arguments":{"topic":"wallet"}}}'
 ```
 
-## Example 5
+## List the tools
 
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/w3ag \

@@ -1,7 +1,20 @@
-# W3AG — Web3 Accessibility Guidelines  
+# W3AG: Web3 Accessibility Guidelines
 
-**The first open standard for making blockchain, DeFi, and crypto applications accessible to people with disabilities.**
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+W3AG is a set of WCAG-style accessibility guidelines for crypto wallets, transaction signing and DeFi interfaces, shipped with React components and a command-line audit tool (`w3ag-audit`) that scans React and TypeScript code for violations.
+
+It covers the barriers WCAG does not: 42-character hex addresses, transaction review screens, time-limited DeFi actions, token approvals and gas estimates. The specification has 4 principles, 14 guidelines and 57 success criteria at levels A, AA and AAA.
+
+## Quick start
+
+Audit a React or TypeScript project against W3AG (published on npm as [`w3ag-audit`](https://www.npmjs.com/package/w3ag-audit), needs Node 22.20 or later, or 24.5 or later):
+
+```bash
+npx w3ag-audit ./src
+```
+
+The tool exits `0` when no Level A violations are found, `1` when there are some, and `2` on an error. Add `--json` for machine-readable output. See [`tools/audit/README.md`](tools/audit/README.md) for every rule.
+
+To read the specification, start with the [success criteria below](#the-four-principles) or the per-guideline pages in [`guidelines/`](guidelines/INDEX.md) and the code patterns in [`techniques/`](techniques).
 
 ---
 
@@ -25,8 +38,8 @@ W3AG follows the W3C's proven accessibility framework:
 
 ```
 Principles (4)
-  └── Guidelines (16)
-        └── Success Criteria (50+)
+  └── Guidelines (14)
+        └── Success Criteria (57)
               └── Techniques & Patterns
 ```
 
@@ -220,57 +233,48 @@ Users must be able to interact through multiple means.
 ### Address Display Patterns
 
 ```tsx
-// ❌ Inaccessible
-<span>0x742d35Cc6634C0532925a3b844Bc9e7595f...</span>
+// Inaccessible: a raw hex string is read out character by character
+<span>0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0</span>
 
-// ✅ Accessible
+// Accessible: AddressDisplay from components/ truncates visually,
+// reads the address to screen readers in 4-character chunks,
+// and announces when it is copied
 <AddressDisplay
-  address="0x742d35Cc6634C0532925a3b844Bc9e7595f"
+  address="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0"
   ensName="vitalik.eth"
-  ariaLabel="Address: vitalik.eth (0x742d...5f)"
   showCopyButton
-  copyAnnouncement="Address copied to clipboard"
 />
 ```
 
 ### Transaction Confirmation Pattern
 
 ```tsx
-// ✅ Accessible transaction summary
+// TransactionSummary from components/ labels the transaction type,
+// states the outcome in plain language and lists warnings by severity
 <TransactionSummary
   type="swap"
-  aria-live="polite"
->
-  <h2>Confirm Swap</h2>
-  <p>You are swapping 1.5 ETH for approximately 2,847 USDC.</p>
-  <p>Maximum slippage: 0.5% (14.23 USDC)</p>
-  <p>Network fee: approximately $3.42</p>
-  
-  <WarningBanner level="info">
-    Price may change between now and confirmation.
-  </WarningBanner>
-  
-  <ButtonGroup>
-    <Button onClick={reject} aria-label="Cancel swap">
-      Cancel
-    </Button>
-    <Button onClick={confirm} aria-label="Confirm swap of 1.5 ETH for USDC">
-      Confirm Swap
-    </Button>
-  </ButtonGroup>
-</TransactionSummary>
+  from={{ amount: '1.5', symbol: 'ETH' }}
+  to={{ amount: '2847', symbol: 'USDC' }}
+  gas={{ estimateUsd: '3.42', estimateNative: '0.0012', nativeSymbol: 'ETH' }}
+  warnings={[
+    { id: 'price', severity: 'info', message: 'Price may change between now and confirmation.' },
+  ]}
+  onConfirm={confirm}
+  onReject={reject}
+/>
 ```
 
 ### Time Extension Pattern
 
 ```tsx
-// ✅ Accessible time-sensitive operation
-<AuctionBid
-  endsIn={timeRemaining}
-  onTimeWarning={() => announce("Auction ending in 30 seconds")}
-  extendable={true}
+// Timer from components/ announces the remaining time, warns before it
+// runs out and can offer an extension
+<Timer
+  endTime={auctionEnd}
+  warningThreshold={30}
+  extensionAvailable
   onRequestExtension={handleExtension}
-  extensionLabel="Need more time? Request 60-second extension"
+  onExpire={handleExpire}
 />
 ```
 
@@ -313,19 +317,17 @@ Users must be able to interact through multiple means.
 
 ### Libraries & Tools
 
-None of these are published to the npm registry yet. Use them from a clone of this repository.
-
 | Tool | Description | Location |
 |------|-------------|----------|
-| `@w3ag/react` | React components with W3AG compliance | [`components/`](components) |
-| `w3ag-audit` | Automated accessibility auditing for Web3 | [`tools/audit/`](tools/audit) |
-| `@w3ag/wagmi` | Accessible wagmi hooks and components | Planned. See the [React + wagmi guide](guides/react-wagmi.md) for the patterns it will package. |
+| `w3ag-audit` | Audit CLI for React and TypeScript code. Published on npm (version 0.1.0): `npx w3ag-audit ./src`. | [`tools/audit/`](tools/audit) |
+| `@w3ag/react` | React components that follow W3AG: `AddressDisplay`, `TransactionSummary`, `WalletModal`, `RiskWarning`, `TokenSelector`, `PriceChange`, `Timer`, `TokenApprovalDialog`, `NetworkSwitcher`, `GasEstimator`. Not published to npm yet: use it from a clone of this repository. | [`components/`](components) |
+| `@w3ag/wagmi` | Accessible wagmi hooks and components. Planned. See the [React + wagmi guide](guides/react-wagmi.md) for the patterns it will package. | not built yet |
 
 ### Framework Guides
 
 - [React + wagmi Implementation Guide](./guides/react-wagmi.md)
-- Next.js DeFi Dashboard Guide — planned
-- Vue + ethers.js Guide — planned
+- Next.js DeFi Dashboard Guide: planned
+- Vue + ethers.js Guide: planned
 
 ---
 
@@ -337,11 +339,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ### Priority Areas
 
-1. **Success criteria refinement** — Help us define measurable, testable criteria
-2. **Technique documentation** — Share accessible implementation patterns
-3. **Testing tools** — Build automated compliance checkers
-4. **Translations** — Make W3AG available in more languages
-5. **User research** — Help us understand real accessibility barriers in Web3
+1. **Success criteria refinement**: Help us define measurable, testable criteria
+2. **Technique documentation**: Share accessible implementation patterns
+3. **Testing tools**: Build automated compliance checkers
+4. **Translations**: Make W3AG available in more languages
+5. **User research**: Help us understand real accessibility barriers in Web3
 
 ---
 
@@ -355,13 +357,47 @@ W3AG builds on the foundational work of:
 
 ---
 
+## FAQ
+
+### What is W3AG?
+
+W3AG (Web3 Accessibility Guidelines) is a set of accessibility guidelines for wallet, transaction and DeFi interfaces, structured like WCAG: 4 principles (Perceivable, Operable, Understandable, Robust), 14 guidelines and 57 success criteria, each at level A, AA or AAA.
+
+### How is W3AG different from WCAG?
+
+WCAG covers web content in general. W3AG adds criteria for things WCAG does not name: hex addresses and checksums, transaction type and outcome clarity, token approvals, gas estimates, network switching, signing time limits and risk communication. W3AG builds on WCAG and does not replace it. See the [guidelines index](guidelines/INDEX.md).
+
+### How do I check my dapp for accessibility problems?
+
+Run `npx w3ag-audit ./src`. It scans `.tsx`, `.jsx`, `.ts` and `.js` files with 21 pattern rules (for example raw addresses, icon-only buttons without `aria-label`, `<div onClick>`, color-only profit and loss, `sendTransaction` inside `useEffect`) and exits `1` on Level A violations, so it can gate CI. It is a regex-based first pass, not a replacement for testing with a screen reader and keyboard. See the [limitations](tools/audit/README.md#limitations).
+
+### Is the audit tool on npm?
+
+Yes. `w3ag-audit` 0.1.0 is on npm and runs with `npx w3ag-audit <path>`. The React components (`@w3ag/react`) are not published yet.
+
+### How should a wallet address be shown to a screen reader?
+
+Give it a text alternative (an ENS name or label, or a truncated form with the full address available), and let assistive technology read it in short chunks instead of one 42-character string. This is success criteria 1.1.1 to 1.1.3. The `AddressDisplay` component in [`components/`](components) implements it. See [`techniques/address-display.md`](techniques/address-display.md).
+
+### What conformance levels does W3AG define?
+
+Level A removes the most severe barriers, Level AA is the recommended baseline, and Level AAA is enhanced accessibility. The audit tool reports violations per level and fails only on Level A.
+
+### Can I query W3AG from an AI assistant?
+
+There is a hosted MCP server with two tools, `get_w3ag_overview` and `get_guideline`, described in [Live HTTP Deployment](#live-http-deployment) below. The repository also ships a Claude Code plugin, `w3ag-audit`, in [`plugins/w3ag-audit/`](plugins/w3ag-audit).
+
+### What license is this under?
+
+All rights reserved. The [LICENSE](LICENSE) file does not grant use, copying or redistribution without the copyright owner's permission.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
 
-## 🌐 Live HTTP Deployment
+## Live HTTP Deployment
 
-**W3AG — Web3 Accessibility Guidelines** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport — no local installation required.
+**W3AG: Web3 Accessibility Guidelines** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport, no local installation required.
 
 **Endpoint:**
 ```
@@ -417,9 +453,9 @@ curl -X POST https://modelcontextprotocol.name/mcp/w3ag \
 ### Also Available On
 
 - **[SperaxOS](https://github.com/nirholas/SperaxOS)** - source for the MCP marketplace. The hosted marketplace is offline while hosting is being migrated.
-- **All 27 MCP servers** — See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
+- **All 27 MCP servers**: See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
 
-> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway
+> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name): the open MCP HTTP gateway
 
 ## Documentation
 

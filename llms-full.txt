@@ -1,16 +1,21 @@
 # w3ag
 
-> Web3 Accessibility Guidelines (W3AG) is the first open standard for making blockchain, DeFi, and crypto applications accessible to people with disabilities. Covers wallet UX, transaction signing, address readability, and more.
+> W3AG (Web3 Accessibility Guidelines) is a WCAG-style set of accessibility guidelines for crypto wallets, transaction signing and DeFi interfaces, with React components and an audit CLI.
 
 ## Overview
 
-w3ag is an open-source project by nirholas. Web3 Accessibility Guidelines (W3AG) is the first open standard for making blockchain, DeFi, and crypto applications accessible to people with disabilities. Covers wallet UX, transaction signing, address readability, and more.
+- Specification: 4 principles (Perceivable, Operable, Understandable, Robust), 14 guidelines, 57 success criteria at levels A, AA and AAA. Tables are in README.md, per-guideline pages in guidelines/, code patterns in techniques/.
+- Audit CLI: `npx w3ag-audit ./src` (npm package w3ag-audit 0.1.0, Node 22.20+ or 24.5+). 21 regex rules. Exit code 0 means no Level A violations, 1 means Level A violations, 2 means an error. `--json` and `--no-color` are supported.
+- React components (@w3ag/react, not published to npm): AddressDisplay, TransactionSummary, WalletModal, RiskWarning, TokenSelector, PriceChange, Timer, TokenApprovalDialog, NetworkSwitcher, GasEstimator. Source in components/.
+- Hosted MCP server at https://modelcontextprotocol.name/mcp/w3ag with tools get_w3ag_overview and get_guideline.
+- Claude Code plugin w3ag-audit in plugins/w3ag-audit/.
 
 ## Repository
 
 - URL: https://github.com/nirholas/w3ag
+- Site: https://nirholas.github.io/w3ag/
 - Language: TypeScript
-- License: MIT
+- License: All rights reserved (see LICENSE)
 - Author: nirholas
 
 ## Contributing

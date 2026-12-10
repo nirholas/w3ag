@@ -73,6 +73,7 @@ These are the minimum accessibility requirements. **Fail CI if found.**
 | `4.1.1-button-name` | Button names | Icon-only buttons without `aria-label` |
 | `4.1.1-link-name` | Link names | Icon-only links without `aria-label` |
 | `4.1.2-live-region` | Live regions | Dynamic status without `aria-live` |
+| `3.3.1-tx-type` | Transaction type label | `sendTransaction`, `writeContract` or `signMessage` calls, as a prompt to show a clear transaction type |
 
 ### Level AA (Recommended)
 
@@ -84,6 +85,8 @@ These improve the experience significantly. **Warn but don't fail CI.**
 | `1.4.1-status-color` | Color-only status | Status dots without text labels |
 | `1.2.3-wei-amount` | Wei formatting | Large numbers without `formatEther` |
 | `2.4.7-focus-visible` | Focus styles | `outline-none` without `focus:ring` |
+| `2.4.7-custom-focus` | Custom focus styles | `role="button"` on a `div` or `span` without focus styles |
+| `1.4.3-contrast` | Low contrast text | Tailwind `text-gray-300` or `text-gray-400` classes |
 | `4.1.2-modal-aria` | Modal ARIA | Modals without `role="dialog"` |
 | `3.2.2-auto-tx` | Auto transactions | `sendTransaction` in `useEffect` |
 | `3.4.1-unlimited-approval` | Approval warning | `MaxUint256` without warning UI |

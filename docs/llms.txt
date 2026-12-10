@@ -1,0 +1,15 @@
+# w3ag
+
+> W3AG (Web3 Accessibility Guidelines) is a WCAG-style set of accessibility guidelines for crypto wallets, transaction signing and DeFi interfaces: 4 principles, 14 guidelines and 57 success criteria at levels A, AA and AAA, with React components and the w3ag-audit CLI.
+
+## Docs
+
+- [README with all success criteria and FAQ](https://github.com/nirholas/w3ag/blob/main/README.md)
+- [Documentation site](https://nirholas.github.io/w3ag/)
+- [Getting started](https://nirholas.github.io/w3ag/getting-started.html)
+- [Audit tool rules](https://github.com/nirholas/w3ag/blob/main/tools/audit/README.md)
+
+## Optional
+
+- [Full text for LLMs](https://raw.githubusercontent.com/nirholas/w3ag/main/llms-full.txt)
+- [Repository](https://github.com/nirholas/w3ag)
