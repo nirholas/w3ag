@@ -33,7 +33,7 @@
     "eslint-plugin-jsx-a11y": "^6.7.0",
     "jest-axe": "^8.0.0",
     "tsup": "^9.0.0",
-    "typescript": "^5.0.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "keywords": [
